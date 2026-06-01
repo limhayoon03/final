@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Transformation Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Energy Transformation</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <div id="simulation-world">
+                    <div id="object" class="physics-object"></div>
+                    <div id="ground"></div>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Simulation Controls</h3>
+                    <button id="btn-start">Start</button>
+                    <button id="btn-reset">Reset</button>
+                </div>
+
+                <div class="control-group">
+                    <label for="input-mass">Mass (kg): <span id="val-mass">5</span></label>
+                    <input type="range" id="input-mass" min="1" max="20" value="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="input-height">Initial Height (m): <span id="val-height">10</span></label>
+                    <input type="range" id="input-height" min="2" max="15" value="10">
+                </div>
+
+                <div class="control-group">
+                    <label for="input-friction">Air Resistance (Drag): <span id="val-friction">0</span></label>
+                    <input type="range" id="input-friction" min="0" max="0.5" step="0.01" value="0">
+                </div>
+            </div>
+
+            <div class="energy-data-area">
+                <h3>Energy Analysis (Joules)</h3>
+                <div class="energy-bars">
+                    <div class="bar-container">
+                        <label>PE</label>
+                        <div class="bar-bg">
+                            <div id="bar-pe" class="bar-fill pe-color"></div>
+                        </div>
+                        <span id="txt-pe">0</span>
+                    </div>
+                    <div class="bar-container">
+                        <label>KE</label>
+                        <div class="bar-bg">
+                            <div id="bar-ke" class="bar-fill ke-color"></div>
+                        </div>
+                        <span id="txt-ke">0</span>
+                    </div>
+                    <div class="bar-container">
+                        <label>Heat</label>
+                        <div class="bar-bg">
+                            <div id="bar-thermal" class="bar-fill thermal-color"></div>
+                        </div>
+                        <span id="txt-thermal">0</span>
+                    </div>
+                </div>
+                <div class="total-energy">
+                    Total Energy: <span id="txt-total">0</span> J
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>According to the <strong>Law of Conservation of Energy</strong>, energy is neither created nor destroyed. In this simulation:</p>
+            <ul>
+                <li><strong>Potential Energy (PE):</strong> Energy based on position ($PE = mgh$).</li>
+                <li><strong>Kinetic Energy (KE):</strong> Energy based on motion ($KE = \frac{1}{2}mv^2$).</li>
+                <li><strong>Thermal Energy:</strong> Energy lost due to friction (air resistance).</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

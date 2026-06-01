@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulse and Momentum Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Impulse and Momentum</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <div id="simulation-world">
+                    <div id="car" class="physics-car">
+                        <div class="car-body"></div>
+                        <div id="airbag" class="airbag hidden"></div>
+                    </div>
+                    <div id="wall"></div>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Crash Test Settings</h3>
+                    <button id="btn-start">Crash Test</button>
+                    <button id="btn-reset">Reset</button>
+                </div>
+
+                <div class="control-group">
+                    <label for="input-velocity">Velocity (m/s): <span id="val-velocity">20</span></label>
+                    <input type="range" id="input-velocity" min="5" max="40" value="20">
+                </div>
+
+                <div class="control-group">
+                    <label>Safety Features:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="check-crumple"> <label for="check-crumple">Crumple Zone</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="check-airbag"> <label for="check-airbag">Airbag</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-area">
+                <h3>Impact Analysis</h3>
+                <div class="data-display">
+                    <div class="data-item">
+                        <label>Momentum ($p$):</label>
+                        <span id="txt-momentum">0</span> kg·m/s
+                    </div>
+                    <div class="data-item">
+                        <label>Collision Time ($\Delta t$):</label>
+                        <span id="txt-time">0</span> s
+                    </div>
+                    <div class="data-item highlight">
+                        <label>Average Force ($F$):</label>
+                        <span id="txt-force">0</span> N
+                    </div>
+                </div>
+                <div id="result-message" class="message"></div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>The <strong>Impulse-Momentum Theorem</strong> states that the change in momentum of an object is equal to the impulse applied to it:</p>
+            <p class="formula">$F \cdot \Delta t = \Delta p$</p>
+            <p>In a car crash, the change in momentum ($\Delta p$) is determined by the car's mass and its velocity before the impact. To minimize the <strong>Force ($F$)</strong> felt by passengers, engineers must increase the <strong>Time ($\Delta t$)</strong> over which the collision occurs.</p>
+            <ul>
+                <li><strong>Crumple Zones:</strong> Deform plastically to increase the time it takes for the car frame to stop.</li>
+                <li><strong>Airbags:</strong> Provide a soft cushion that increases the time it takes for the passenger to come to a rest.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

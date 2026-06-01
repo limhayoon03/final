@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jet Engine Mechanics</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Jet Engine Mechanics (Brayton Cycle)</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simulation-canvas"></canvas>
+                <div id="material-warning">MATERIAL OVERHEAT!</div>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Simulation Controls</h3>
+                    <button id="btn-start">Ignite Engine</button>
+                    <button id="btn-reset">Reset</button>
+                </div>
+
+                <div class="panel">
+                    <h4>Engine Settings</h4>
+                    <label>Fuel Flow Rate (kg/s): <span id="val-fuel">2.0</span></label>
+                    <input type="range" id="input-fuel" min="0.5" max="8" step="0.1" value="2">
+                    
+                    <label>Altitude (m): <span id="val-alt">0</span></label>
+                    <input type="range" id="input-alt" min="0" max="15000" step="500" value="0">
+
+                    <label>Turbine Material:</label>
+                    <select id="select-material">
+                        <option value="933">Aluminum (Limit: 933 K)</option>
+                        <option value="1941" selected>Titanium Alloy (Limit: 1941 K)</option>
+                        <option value="2500">Superalloy (Limit: 2500 K)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="data-area">
+                <h3>Engine performance</h3>
+                <div class="data-table">
+                    <div class="data-row header-row">
+                        <span>Parameter</span><span>Value</span><span>Status</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Thrust (kN)</span><span id="txt-thrust">0</span><span id="txt-thrust-status">-</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Turbine Inlet Temp (K)</span><span id="txt-temp">300</span><span id="txt-temp-status">SAFE</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Engine Efficiency (%)</span><span id="txt-eff">0</span><span>-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>A jet engine operates on the <strong>Brayton Cycle</strong>, which consists of four continuous processes:</p>
+            <ul>
+                <li><strong>1. Compression:</strong> The intake fan and compressor increase the pressure of incoming air.</li>
+                <li><strong>2. Combustion:</strong> Fuel is sprayed into the high-pressure air and ignited, raising the temperature significantly at constant pressure.</li>
+                <li><strong>3. Expansion (Turbine):</strong> The hot, high-pressure gas expands through a turbine, which extracts enough energy to drive the compressor.</li>
+                <li><strong>4. Exhaust (Nozzle):</strong> The remaining energy in the gas is converted into high-velocity exhaust, creating thrust according to Newton's Third Law ($F = \dot{m} \Delta v$).</li>
+            </ul>
+            <p><strong>Material Limits:</strong> The efficiency of a jet engine increases with higher combustion temperatures. However, engineers are limited by the melting points of turbine materials. Exceeding these limits leads to "engine surge" or catastrophic failure.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

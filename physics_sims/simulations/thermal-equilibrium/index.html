@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Equilibrium Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Thermal Equilibrium Lab</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simulation-canvas"></canvas>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Simulation Controls</h3>
+                    <button id="btn-start">Drop Metal Block</button>
+                    <button id="btn-reset">Reset Experiment</button>
+                </div>
+
+                <div class="panel">
+                    <h4>Metal Block Settings</h4>
+                    <label>Metal Type:</label>
+                    <select id="select-metal">
+                        <option value="lead">Lead (c = 128 J/kg°C)</option>
+                        <option value="silver">Silver (c = 233 J/kg°C)</option>
+                        <option value="steel" selected>Steel (c = 466 J/kg°C)</option>
+                        <option value="aluminum">Aluminum (c = 900 J/kg°C)</option>
+                    </select>
+                    
+                    <label>Metal Mass (kg): <span id="val-m-metal">0.5</span></label>
+                    <input type="range" id="input-m-metal" min="0.1" max="2" step="0.1" value="0.5">
+                    
+                    <label>Metal Temp (°C): <span id="val-t-metal">100</span></label>
+                    <input type="range" id="input-t-metal" min="20" max="500" step="10" value="100">
+                </div>
+
+                <div class="panel">
+                    <h4>Water Settings</h4>
+                    <label>Water Mass (kg): <span id="val-m-water">1.0</span></label>
+                    <input type="range" id="input-m-water" min="0.2" max="5" step="0.1" value="1">
+                    
+                    <label>Water Temp (°C): <span id="val-t-water">20</span></label>
+                    <input type="range" id="input-t-water" min="0" max="90" step="1" value="20">
+                </div>
+            </div>
+
+            <div class="data-area">
+                <h3>Equilibrium Data</h3>
+                <div class="data-table">
+                    <div class="data-row header-row">
+                        <span>System Component</span><span>Initial Temp</span><span>Final Temp</span><span>Energy Change (J)</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Metal Block</span><span id="txt-t-metal-init">0</span><span id="txt-t-final-1">0</span><span id="txt-q-metal">0</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Water</span><span id="txt-t-water-init">0</span><span id="txt-t-final-2">0</span><span id="txt-q-water">0</span>
+                    </div>
+                </div>
+                <div class="result-summary">
+                    Equilibrium Temperature: <strong id="txt-t-eq">--</strong> °C
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>Thermal equilibrium occurs when two objects at different temperatures are placed in thermal contact and exchange energy until they reach the same temperature. According to the Law of Conservation of Energy, the heat lost by the warmer object must equal the heat gained by the cooler object (in an isolated system).</p>
+            <ul>
+                <li><strong>Heat Equation:</strong> $Q = m \cdot c \cdot \Delta T$</li>
+                <li><strong>Conservation of Energy:</strong> $Q_{lost} + Q_{gained} = 0 \implies m_1c_1(T_f - T_1) + m_2c_2(T_f - T_2) = 0$</li>
+                <li><strong>Equilibrium Temperature:</strong> $T_f = \frac{m_1c_1T_1 + m_2c_2T_2}{m_1c_1 + m_2c_2}$</li>
+                <li><strong>Specific Heat ($c$):</strong> A measure of how much energy is required to raise 1 kg of a substance by 1°C.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

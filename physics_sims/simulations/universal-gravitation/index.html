@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universal Gravitation Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Universal Gravitation</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simCanvas"></canvas>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-panel">
+                    <h4>Mass 1 (Teal)</h4>
+                    <label>Mass: <span id="val-m1">10</span> kg</label>
+                    <input type="range" id="input-m1" min="1" max="100" step="1" value="50">
+                </div>
+
+                <div class="control-panel">
+                    <h4>Mass 2 (Amber)</h4>
+                    <label>Mass: <span id="val-m2">10</span> kg</label>
+                    <input type="range" id="input-m2" min="1" max="100" step="1" value="50">
+                </div>
+
+                <div class="control-panel">
+                    <h4>Distance</h4>
+                    <label>Distance: <span id="val-r">200</span> m</label>
+                    <input type="range" id="input-r" min="50" max="400" step="1" value="200">
+                </div>
+
+                <div class="control-panel">
+                    <button id="btn-reset" class="btn-reset">Reset Simulation</button>
+                </div>
+            </div>
+
+            <div class="data-area">
+                <div class="data-display">
+                    <div class="data-card">
+                        <h5>Mass 1</h5>
+                        <div class="value"><span id="txt-m1">10</span> kg</div>
+                    </div>
+                    <div class="data-card">
+                        <h5>Mass 2</h5>
+                        <div class="value"><span id="txt-m2">10</span> kg</div>
+                    </div>
+                    <div class="data-card">
+                        <h5>Force (F)</h5>
+                        <div class="value"><span id="txt-f">0</span> N</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>Newton's Law of <strong>Universal Gravitation</strong> states that every mass attracts every other mass in the universe with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between their centers.</p>
+            <ul>
+                <li><strong>Equation:</strong> $F = G \frac{m_1 m_2}{r^2}$</li>
+                <li><strong>G (Gravitational Constant):</strong> $6.674 \times 10^{-11} \text{ N}\cdot\text{m}^2/\text{kg}^2$</li>
+                <li>In this simulation, we use a scaled constant for visualization.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

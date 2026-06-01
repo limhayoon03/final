@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piston Heat Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Piston Heat Engine (4-Stroke Cycle)</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simulation-canvas"></canvas>
+                <div id="stroke-label">INTAKE</div>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Simulation Controls</h3>
+                    <button id="btn-start">Start Engine</button>
+                    <button id="btn-reset">Reset</button>
+                </div>
+
+                <div class="panel">
+                    <h4>Engine Settings</h4>
+                    <label>Engine Speed (RPM): <span id="val-rpm">600</span></label>
+                    <input type="range" id="input-rpm" min="60" max="3000" step="60" value="600">
+                    
+                    <label>Fuel/Air Ratio: <span id="val-ratio">0.07</span></label>
+                    <input type="range" id="input-ratio" min="0.04" max="0.12" step="0.01" value="0.07">
+                </div>
+            </div>
+
+            <div class="data-area">
+                <h3>Engine Telemetry</h3>
+                <div class="data-table">
+                    <div class="data-row header-row">
+                        <span>Property</span><span>Current Value</span><span>Peak Value</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Cylinder Pressure (kPa)</span><span id="txt-pressure">101</span><span id="txt-p-peak">101</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Temperature (K)</span><span id="txt-temp">300</span><span id="txt-t-peak">300</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Net Work Output (J)</span><span id="txt-work">0</span><span>-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>The <strong>Otto Cycle</strong> is the idealized thermodynamic cycle for a spark-ignition internal combustion engine. It consists of four distinct strokes of the piston:</p>
+            <ul>
+                <li><strong>1. Intake:</strong> The piston moves down, pulling in a mixture of fuel and air at constant pressure.</li>
+                <li><strong>2. Compression:</strong> The valves close and the piston moves up, compressing the mixture adiabatically ($PV^\gamma = \text{constant}$), raising pressure and temperature.</li>
+                <li><strong>3. Power (Combustion):</strong> A spark ignites the fuel, causing a rapid increase in pressure and temperature. The expanding gas pushes the piston down, performing work.</li>
+                <li><strong>4. Exhaust:</strong> The exhaust valve opens and the piston moves up, pushing out the combustion products.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

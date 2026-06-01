@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tidal Forces Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Tidal Forces</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simCanvas"></canvas>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-panel">
+                    <h4>Moon Parameters</h4>
+                    <label>Moon Mass: <span id="val-mass">1.0</span>x</label>
+                    <input type="range" id="input-mass" min="0.1" max="5.0" step="0.1" value="1.0">
+                    
+                    <label>Moon Distance: <span id="val-dist">384</span>k km</label>
+                    <input type="range" id="input-dist" min="200" max="600" step="1" value="384">
+                </div>
+            </div>
+
+            <div class="data-area">
+                <div class="data-display">
+                    <div class="data-card">
+                        <h5>Relative Tidal Force</h5>
+                        <div class="value"><span id="txt-force">1.00</span></div>
+                    </div>
+                    <div class="data-card">
+                        <h5>Tide Status</h5>
+                        <div class="value"><span id="txt-status">High/Low</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p><strong>Tidal Forces</strong> are a secondary effect of the force of gravity and are responsible for the tides. They occur because the gravitational pull of one body (like the Moon) on another (like the Earth) is not uniform across its entire diameter.</p>
+            <ul>
+                <li><strong>Mechanism:</strong> The Moon pulls harder on the side of Earth facing it than on the center of Earth, and harder on the center than on the far side.</li>
+                <li><strong>Effect:</strong> This gradient in gravitational force stretches the Earth (especially its oceans) into an elliptical shape, creating two "bulges."</li>
+                <li><strong>Inverse Cube Law:</strong> Tidal force decreases with the <em>cube</em> of the distance ($1/r^3$), making it much more sensitive to distance than direct gravity ($1/r^2$).</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

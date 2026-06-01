@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elastic Collisions Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Elastic Collisions</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <div id="simulation-world">
+                    <div id="ball-1" class="physics-ball ball-1-color">1</div>
+                    <div id="ball-2" class="physics-ball ball-2-color">2</div>
+                    <div id="track"></div>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Simulation Controls</h3>
+                    <button id="btn-start">Start</button>
+                    <button id="btn-reset">Reset</button>
+                </div>
+
+                <div class="ball-controls">
+                    <div class="ball-panel">
+                        <h4>Ball 1 (Blue)</h4>
+                        <label>Mass (kg): <span id="val-m1">2.0</span></label>
+                        <input type="range" id="input-m1" min="1" max="10" step="0.5" value="2">
+                        <label>Velocity (m/s): <span id="val-v1">3.0</span></label>
+                        <input type="range" id="input-v1" min="-10" max="10" step="0.5" value="3">
+                    </div>
+                    <div class="ball-panel">
+                        <h4>Ball 2 (Orange)</h4>
+                        <label>Mass (kg): <span id="val-m2">2.0</span></label>
+                        <input type="range" id="input-m2" min="1" max="10" step="0.5" value="2">
+                        <label>Velocity (m/s): <span id="val-v2">0.0</span></label>
+                        <input type="range" id="input-v2" min="-10" max="10" step="0.5" value="0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-area">
+                <h3>System Data</h3>
+                <div class="data-table">
+                    <div class="data-row header-row">
+                        <span>Property</span><span>Ball 1</span><span>Ball 2</span><span>Total</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Momentum</span><span id="txt-p1">0</span><span id="txt-p2">0</span><span id="txt-ptot">0</span>
+                    </div>
+                    <div class="data-row">
+                        <span>KE (J)</span><span id="txt-ke1">0</span><span id="txt-ke2">0</span><span id="txt-ketot">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>In an <strong>Elastic Collision</strong>, both momentum and kinetic energy are conserved. This is typical of ideal systems like gas molecules or subatomic particles, and approximated by hard objects like billiard balls.</p>
+            <ul>
+                <li><strong>Momentum ($p$):</strong> $p = m \cdot v$ (Vector quantity).</li>
+                <li><strong>Conservation of Momentum:</strong> $m_1v_1 + m_2v_2 = m_1v_1' + m_2v_2'$</li>
+                <li><strong>Conservation of KE:</strong> $\frac{1}{2}m_1v_1^2 + \frac{1}{2}m_2v_2^2 = \frac{1}{2}m_1(v_1')^2 + \frac{1}{2}m_2(v_2')^2$</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

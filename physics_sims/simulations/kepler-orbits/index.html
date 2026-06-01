@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kepler's Laws & Orbits Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Kepler's Laws & Orbits</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simCanvas"></canvas>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-panel">
+                    <h4>Orbit Configuration</h4>
+                    <label>Eccentricity: <span id="val-ecc">0.00</span></label>
+                    <input type="range" id="input-ecc" min="0" max="0.9" step="0.01" value="0.5">
+                    
+                    <label>Simulation Speed: <span id="val-speed">1.0</span>x</label>
+                    <input type="range" id="input-speed" min="0.1" max="5" step="0.1" value="1">
+
+                    <div class="toggle-group">
+                        <input type="checkbox" id="check-areas">
+                        <label for="check-areas">Show Equal Area Segments</label>
+                    </div>
+
+                    <div class="control-panel">
+                        <button id="btn-reset" class="btn-reset">Reset Simulation</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-area">
+                <div class="data-display">
+                    <div class="data-card">
+                        <h5>Distance from Sun</h5>
+                        <div class="value"><span id="txt-dist">0</span> AU</div>
+                    </div>
+                    <div class="data-card">
+                        <h5>Orbital Velocity</h5>
+                        <div class="value"><span id="txt-vel">0</span> km/s</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p><strong>Kepler's Laws of Planetary Motion</strong> describe how planets move around the Sun.</p>
+            <ul>
+                <li><strong>1st Law (Law of Orbits):</strong> All planets move in elliptical orbits, with the sun at one focus.</li>
+                <li><strong>2nd Law (Law of Areas):</strong> A line that connects a planet to the sun sweeps out equal areas in equal times. This means planets move faster when closer to the sun.</li>
+                <li><strong>3rd Law (Law of Periods):</strong> The square of the orbital period of a planet is directly proportional to the cube of the semi-major axis of its orbit.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

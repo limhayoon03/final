@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work and Thermal Energy Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="../../index.html" class="back-link">&larr; Back to Home</a>
+        <h1>Work & Thermal Energy (Joule's Apparatus)</h1>
+    </header>
+
+    <main>
+        <div class="simulation-container">
+            <div class="canvas-area">
+                <canvas id="simulation-canvas"></canvas>
+            </div>
+
+            <div class="controls-area">
+                <div class="control-group">
+                    <h3>Simulation Controls</h3>
+                    <button id="btn-start">Release Weight</button>
+                    <button id="btn-reset">Reset</button>
+                </div>
+
+                <div class="panel">
+                    <h4>Apparatus Settings</h4>
+                    <label>Weight Mass (kg): <span id="val-mass">5.0</span></label>
+                    <input type="range" id="input-mass" min="1" max="20" step="0.5" value="5">
+                    
+                    <label>Fall Height (m): <span id="val-height">2.0</span></label>
+                    <input type="range" id="input-height" min="0.5" max="5" step="0.1" value="2">
+                    
+                    <label>Water Volume (L): <span id="val-volume">1.0</span></label>
+                    <input type="range" id="input-volume" min="0.5" max="5" step="0.1" value="1">
+                </div>
+            </div>
+
+            <div class="data-area">
+                <h3>Experimental Data</h3>
+                <div class="data-table">
+                    <div class="data-row header-row">
+                        <span>Property</span><span>Initial</span><span>Current / Final</span><span>Change</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Potential Energy (J)</span><span id="txt-pe-init">0</span><span id="txt-pe-curr">0</span><span id="txt-pe-diff">0</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Water Temp (°C)</span><span id="txt-temp-init">20.00</span><span id="txt-temp-curr">20.00</span><span id="txt-temp-diff">0.00</span>
+                    </div>
+                    <div class="data-row">
+                        <span>Heat Gained (J)</span><span>0</span><span id="txt-heat-gained">0</span><span>-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="explanation">
+            <h2>Educational Context</h2>
+            <p>This simulation demonstrates <strong>Joule's Apparatus</strong>, which historically proved the mechanical equivalent of heat. As the weight falls, it loses gravitational potential energy, which is converted into kinetic energy of the rotating stirrer. The friction between the stirrer and the water then converts this mechanical energy into internal thermal energy, raising the water's temperature.</p>
+            <ul>
+                <li><strong>Potential Energy Loss:</strong> $\Delta PE = m \cdot g \cdot h$</li>
+                <li><strong>Heat Gained by Water:</strong> $Q = M_{water} \cdot c \cdot \Delta T$</li>
+                <li><strong>Energy Conservation:</strong> In an ideal system, $\Delta PE = Q$.</li>
+                <li><strong>Specific Heat of Water ($c$):</strong> $4,184 \, \text{J/(kg} \cdot \text{°C)}$</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
